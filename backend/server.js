@@ -2,12 +2,22 @@ import express from "express";
 import cors from "cors";
 import pool from "./db.js";
 
+
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
 /* ========================= PRODUCTS ========================= */
+app.get("/test-db", async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT 1");
+    res.json({ status: "DB OK", result: rows });
+  } catch (err) {
+    res.status(500).json({ status: "DB ERROR", error: err.message });
+  }
+});
+
 
 /* GET PRODUCTS */
 app.get("/products", async (req, res) => {
@@ -233,6 +243,9 @@ app.put("/orders/:id", async (req, res) => {
     res.status(500).json({ error: "Order update failed" });
   }
 });
+
+
+
 
 
 /* ========================= SERVER ========================= */

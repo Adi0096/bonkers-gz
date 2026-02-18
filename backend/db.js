@@ -1,12 +1,7 @@
 import mysql from "mysql2/promise";
 
-const pool = mysql.createPool({
-  host: "localhost",
-  user: "root",
-  password: "Adi0797",
-  database: "bonkers",
-  waitForConnections: true,
-  connectionLimit: 10
-});
+const pool = mysql.createPool(
+  "mysql://root:ULIjHivwujtqKuszjKrWGWYNWqIfWSkB@yamanote.proxy.rlwy.net:40751/railway"
+);
 
 export default pool;
